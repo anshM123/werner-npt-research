@@ -1,0 +1,359 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\T}{\vartheta}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\Pa}{\mathcal{P}_a}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Pz}{\Pi_0}
+\newcommand{\Pp}{\Pi_+}
+\newcommand{\Pm}{\Pi_-}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title[A positive non-decomposable tensor square]{A decomposable qutrit map whose tensor square\\ is positive but not decomposable}
+\author{Ansh Mishra}
+\author{Aryan Senthilkumar}
+\date{December 13, 2026}
+\subjclass[2020]{46L07, 47B65, 81P40}
+\keywords{positive maps, decomposable maps, tensor products, PPT states}
+
+\begin{document}
+
+\begin{abstract}
+We exhibit a decomposable linear map $P$ on $3\times3$ matrices such that $P\otimes P$ is positive but not
+decomposable. The map lies in the family $\mathcal P_a(X)=a\tr(X)\one-\frac14(X+X^{T})$. For $a\ge\frac12$ we
+determine both thresholds exactly: $\mathcal P_a\otimes\mathcal P_a$ is positive if and only if $a\ge(1+\sqrt2)/4$,
+and decomposable if and only if $a\ge(7+2\sqrt{15})/22$. The proofs are by hand. The second threshold is certified
+from both sides, by a PPT state with integer weights and by an explicit decomposition over $\Q(\sqrt{15})$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A linear map $\Phi\colon\M_{d_1}(\C)\to\M_{d_2}(\C)$ is positive if it preserves positive semidefiniteness, and
+completely positive if every $\mathrm{id}_k\otimes\Phi$ does. It is decomposable if $\Phi=\Phi_1+\Phi_2\circ\T$ with
+$\Phi_1,\Phi_2$ completely positive and $\T$ the transpose. Decomposable maps are positive, and by results of
+Størmer and Woronowicz the converse holds when $d_1d_2\le6$ \cite{Stormer63,Woronowicz76}. In larger dimensions it
+fails, and the positive maps that are not decomposable are exactly the ones that can detect entangled states with
+positive partial transpose \cite{HHH96}.
+
+Positivity and decomposability behave badly under tensor products. Müller-Hermes proved that for a qubit map
+$P\colon\M_2\to\M_2$ the two notions agree on the tensor square: $P\otimes P$ is positive if and only if it is
+decomposable \cite[Thm.~1.1]{MH21}. On the other hand, when $d_2\ge4$ he constructed decomposable maps
+$P\colon\M_{d_1}\to\M_{d_2}$ whose tensor square is positive but not decomposable \cite[Thm.~8.6]{MH21}. For maps on
+$3\times3$ matrices he did not know an example and expected one to exist \cite[Sec.~8.2]{MH21}. Here we give one.
+
+For $a\in\R$ let
+\[
+  \Pa\colon\M_3(\C)\to\M_3(\C),\qquad \Pa(X)=a\tr(X)\one-\tfrac14\bigl(X+X^{T}\bigr).
+\]
+This map is positive exactly when $a\ge\frac12$, and it is then decomposable (Lemma~\ref{lem:map}).
+
+\begin{theorem}\label{thm:main}
+Let $a\ge\frac12$.
+\begin{enumerate}
+  \item $\Pa\otimes\Pa$ is positive if and only if $a\ge(1+\sqrt2)/4\approx0.6036$.
+  \item $\Pa\otimes\Pa$ is decomposable if and only if $a\ge(7+2\sqrt{15})/22\approx0.6703$.
+\end{enumerate}
+In particular, for $a=\frac58$ the map $\Pa$ is decomposable and $\Pa\otimes\Pa$ is positive but not decomposable.
+\end{theorem}
+
+The proof rests on the symmetry of $\Pa$. The map is covariant under the real orthogonal group,
+$\Pa(OXO^{T})=O\Pa(X)O^{T}$, but not under the unitary group, so its positivity cannot be read off from a single
+input. What takes the place of unitary covariance is that $\Pa(X)$ depends only on $X+X^{T}$. For tensor powers
+this means that $\Pa^{\otimes n}(xx^*)$ depends only on the real part of $xx^*$ (Lemma~\ref{lem:real}), and
+positivity of $\Pa\otimes\Pa$ reduces to real inputs in Schmidt form, where the output splits into small blocks.
+For decomposability, averaging over $\mathrm{O}(3)\times\mathrm{O}(3)$ turns the question into a linear program in
+nine variables. We write down optimal solutions of this program and of its dual, which pins down the threshold.
+
+The example also gives examples in all larger dimensions. If $V\colon\C^3\to\C^{d_1}$ and $U\colon\C^3\to\C^{d_2}$
+are isometries, the map $X\mapsto U\mathcal P_{5/8}(V^*XV)U^*$ is decomposable with positive tensor square. Its tensor
+square is not decomposable, because compressing back by $U^*\otimes U^*$ and $V\otimes V$ would give a decomposition
+of $\mathcal P_{5/8}^{\otimes2}$. Passing to adjoints exchanges $d_1$ and $d_2$. Together with \cite{MH21}, this
+answers the question for every pair of dimensions except $(2,3)$ and $(3,2)$.
+
+\smallskip
+The family $\Pa$ came up in our work on bound entanglement \cite{MS26}. A map $P$ is tensor-stable positive if
+$P^{\otimes n}$ is positive for every $n$ \cite{MRW16}. Completely positive and completely copositive maps have this
+property, and Müller-Hermes, Reeb and Wolf asked whether any other map does. A positive answer would give bound
+entangled states with non-positive partial transpose \cite[Thm.~4]{MRW16}. The map $\mathcal P_1$ is completely
+positive, and $\Pa$ is not tensor-stable positive for $a<\frac34$ (Section~\ref{sec:powers}). Whether it is for some
+$a<1$, for instance $a=\frac34$, is open. Theorem~\ref{thm:main} settles the case of two copies.
+
+\section{The map and its Choi matrix}
+
+The Choi matrix of $\Phi$ is $C_\Phi=\sum_{i,j}E_{ij}\otimes\Phi(E_{ij})$, and $\Ga$ denotes the partial transpose on
+the second (output) factor. A map is completely positive iff $C_\Phi\ge0$ \cite{Choi75}. Since
+$C_{\Phi\circ\T}=\Ga(C_\Phi^{T})$, a map is decomposable iff $C_\Phi=Q_1+\Ga(Q_2)$ with $Q_1,Q_2\ge0$. In that case
+$\tr(C_\Phi\rho)=\tr(Q_1\rho)+\tr(Q_2\Ga(\rho))\ge0$ for every $\rho\ge0$ with $\Ga(\rho)\ge0$. For a product map
+$\Phi_1\otimes\Phi_2$ we order the tensor factors as input, output, input, output. Then
+$C_{\Phi_1\otimes\Phi_2}=C_{\Phi_1}\otimes C_{\Phi_2}$, and $\Ga$ acts on both output factors.
+
+On $\C^3\otimes\C^3$ let $F$ be the swap, $\Omega=\sum_ie_i\otimes e_i$ and $Q=\Omega\Omega^*$. The operators
+\[
+  \Pz=\tfrac13Q,\qquad \Pp=\tfrac12(\one+F)-\tfrac13Q,\qquad \Pm=\tfrac12(\one-F)
+\]
+are the orthogonal projectors onto $\C\Omega$, the traceless symmetric tensors and the antisymmetric tensors. Their
+ranks are $d_0=1$, $d_+=5$ and $d_-=3$. For a real $3\times3$ array $w=(w_{kl})$ indexed by $\{0,+,-\}$ put
+$\rho_w=\sum_{k,l}w_{kl}\,\Pi_k\otimes\Pi_l$. The $\Pi_k\otimes\Pi_l$ are orthogonal projectors, so $\rho_w\ge0$ if
+and only if every $w_{kl}\ge0$.
+
+\begin{lemma}\label{lem:G}
+$\Ga(\rho_w)=\rho_{GwG^{T}}$, where
+\[
+  G=\begin{pmatrix}\frac13&\frac53&-1\\[2pt]\frac13&\frac16&\frac12\\[2pt]-\frac13&\frac56&\frac12\end{pmatrix}.
+\]
+\end{lemma}
+
+\begin{proof}
+Partial transposition fixes $\one$ and exchanges $F=\sum E_{ij}\otimes E_{ji}$ with $Q=\sum E_{ij}\otimes E_{ij}$.
+Substituting $\one=\Pz+\Pp+\Pm$, $F=\Pz+\Pp-\Pm$ and $Q=3\Pz$ gives $\Ga(\Pi_k)=\sum_jG_{jk}\Pi_j$, and the partial
+transpose acts on the two factors of $\Pi_k\otimes\Pi_l$ separately.
+\end{proof}
+
+\begin{lemma}\label{lem:map}
+The Choi matrix of $\Pa$ is
+\[
+  C_a=a\one-\tfrac14(F+Q)=(a-1)\Pz+(a-\tfrac14)\Pp+(a+\tfrac14)\Pm,
+\]
+and $\Ga(C_a)=C_a$. The map $\Pa$ is completely positive iff $a\ge1$, and positive iff $a\ge\frac12$. For
+$a\ge\frac12$ it is decomposable:
+\begin{equation}\label{eq:dec1}
+  \Pa=\bigl(a-\tfrac12\bigr)\D+\mathcal R+\T\circ\mathcal R,\qquad \D(X)=\tr(X)\one,\quad
+  \mathcal R(X)=\tfrac14\bigl(\tr(X)\one-X^{T}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The formula for $C_a$ follows from $\Pa(E_{ij})=a\delta_{ij}\one-\frac14(E_{ij}+E_{ji})$, and $\Ga$ exchanges $F$ and
+$Q$. The smallest eigenvalue of $C_a$ is $a-1$. If $\rho\ge0$ then $\rho\le\tr(\rho)\one$ and $\rho^{T}\le\tr(\rho)\one$,
+so $\Pa(\rho)\ge(a-\frac12)\tr(\rho)\one$, while $\Pa(E_{11})$ has the eigenvalue $a-\frac12$. In~\eqref{eq:dec1},
+$\D$ is completely positive, the Choi matrix of $\mathcal R$ is $\frac14(\one-F)\ge0$, and the Choi matrix of
+$\mathcal R\circ\T$ is $\frac14(\one-Q)\ge0$, so $\T\circ\mathcal R$ is completely copositive.
+\end{proof}
+
+\begin{lemma}\label{lem:real}
+Let $x=u+iv\in(\C^3)^{\otimes n}$ with $u,v$ real. Then
+$\Pa^{\otimes n}(xx^*)=\Pa^{\otimes n}(uu^{T})+\Pa^{\otimes n}(vv^{T})$.
+\end{lemma}
+
+\begin{proof}
+Write $xx^*=A+iB$ with $A=uu^{T}+vv^{T}$ and $B=vu^{T}-uv^{T}$. Since $\Pa(X)=\Pa(\frac12(X+X^{T}))$, we have
+$\Pa^{\otimes n}(B)=2^{-n}\sum_J\Pa^{\otimes n}(\T_J B)$, where $J$ runs over the subsets of the copies and $\T_J$ is
+the partial transpose on $J$. The full transpose sends $B$ to $-B$, so $\T_{J^c}B=-\T_JB$, and the terms for $J$ and
+its complement cancel.
+\end{proof}
+
+So the least eigenvalue of $\Pa^{\otimes n}(\rho)$ over states $\rho$ is attained at a real pure state.
+
+\section{Positivity}
+
+Let $x\in\R^3\otimes\R^3$ be a unit vector. Viewing $x$ as a real $3\times3$ matrix and using its singular value
+decomposition together with the orthogonal covariance of $\Pa$, we may assume $x=\sum_is_i\,e_i\otimes e_i$ with
+$s_i\ge0$ and $\sum s_i^2=1$. Expanding $\Pa=a\D-\frac14(\mathrm{id}+\T)$ in both factors gives
+\begin{equation}\label{eq:Y}
+  (\Pa\otimes\Pa)(xx^{T})=a^2\one-\tfrac a2\bigl(\one\otimes S+S\otimes\one\bigr)+\tfrac18\bigl(xx^{T}+K\bigr),
+\end{equation}
+with $S=\mathrm{diag}(s_1^2,s_2^2,s_3^2)$ and $K=\sum_{i,j}s_is_j\,E_{ij}\otimes E_{ji}$. This operator preserves
+$\mathrm{span}\{e_k\otimes e_k\}$ and each plane $\mathrm{span}\{e_i\otimes e_j,e_j\otimes e_i\}$ with $i<j$, and on
+these subspaces it acts by
+\[
+  M=\mathrm{diag}\bigl(a^2-(a-\tfrac18)s_k^2\bigr)+\tfrac18ss^{T},\qquad
+  B_{ij}=\begin{pmatrix}a^2-\frac a2(s_i^2+s_j^2)&\frac18s_is_j\\[2pt]\frac18s_is_j&a^2-\frac a2(s_i^2+s_j^2)\end{pmatrix}.
+\]
+
+\begin{theorem}\label{thm:pos}
+For $a\ge\frac12$, the least eigenvalue of $(\Pa\otimes\Pa)(\rho)$ over all states $\rho$ is
+\[
+  \mu_2(a)=\min\Bigl\{\bigl(a-\tfrac12\bigr)^2,\ \bigl(a-\tfrac14\bigr)^2-\tfrac18\Bigr\}.
+\]
+Hence $\Pa\otimes\Pa$ is positive if and only if $a\ge(1+\sqrt2)/4$.
+\end{theorem}
+
+\begin{proof}
+Let $z$ be a real unit vector. Writing $1-\sum s_k^2z_k^2=\sum_{k<l}(s_k^2z_l^2+s_l^2z_k^2)$, one finds
+\[
+  z^{T}Mz-\bigl(a-\tfrac12\bigr)^2=\sum_{k<l}\Bigl[\bigl(a-\tfrac14\bigr)\bigl(s_l^2z_k^2+s_k^2z_l^2\bigr)+\tfrac14s_ks_lz_kz_l\Bigr].
+\]
+By the arithmetic--geometric mean inequality each term is at least $(2a-\frac34)\abs{s_ks_lz_kz_l}\ge0$. So the least
+eigenvalue of $M$ is at least $(a-\frac12)^2$, with equality when $s=e_1$.
+
+The eigenvalues of $B_{ij}$ are $a^2-\frac a2t\pm\frac18s_is_j$, where $t=s_i^2+s_j^2\le1$. Since $s_is_j\le t/2$,
+they are at least $a^2-(\frac a2+\frac1{16})t\ge(a-\frac14)^2-\frac18$, with equality when $s_i=s_j=1/\sqrt2$.
+
+Together with Lemma~\ref{lem:real} this proves the formula for $\mu_2$. For $a\ge\frac12$, the quantity
+$(a-\frac14)^2-\frac18$ is nonnegative exactly when $a\ge(1+\sqrt2)/4$.
+\end{proof}
+
+For $a\ge\frac58$ the minimum is $(a-\frac12)^2$, the square of the least output eigenvalue of $\Pa$. The two
+expressions meet at $a=\frac58$, where $\mu_2=\frac1{64}$.
+
+\section{Decomposability}
+
+By Lemma~\ref{lem:map}, the Choi matrix of $\Pa\otimes\Pa$ is $C_a\otimes C_a=\rho_{\lambda\lambda^{T}}$ with
+$\lambda=(a-1,\,a-\frac14,\,a+\frac14)$.
+
+\begin{proposition}\label{prop:witness}
+Let $\rho=5\,\Pz\otimes\Pz+10\,(\Pz\otimes\Pm+\Pm\otimes\Pz)+4\,\Pp\otimes\Pp$. Then $\rho\ge0$, $\Ga(\rho)=\rho$, and
+\[
+  \tr\bigl((C_a\otimes C_a)\rho\bigr)=\tfrac{15}{4}\bigl(44a^2-28a-1\bigr).
+\]
+This is negative for $0\le a<(7+2\sqrt{15})/22$, so $\Pa\otimes\Pa$ is not decomposable for those $a$.
+\end{proposition}
+
+\begin{proof}
+The weights of $\rho$ are nonnegative, so $\rho\ge0$. Its weight array
+$W=\left(\begin{smallmatrix}5&0&10\\0&4&0\\10&0&0\end{smallmatrix}\right)$ satisfies $GWG^{T}=W$, so $\Ga(\rho)=\rho$
+by Lemma~\ref{lem:G}. The trace equals
+$\sum_{k,l}\lambda_k\lambda_lW_{kl}d_kd_l=5(a-1)^2+60(a-1)(a+\frac14)+100(a-\frac14)^2$, which is the stated
+quadratic. Its roots are $(7\pm2\sqrt{15})/22$.
+\end{proof}
+
+At $a=\frac58$ the trace is $-\frac{315}{64}$. Since $\tr\rho=165$, the normalized state gives $-\frac{21}{704}$.
+
+\begin{proposition}\label{prop:decomp}
+Let $a_0=(7+2\sqrt{15})/22$ and $r=\sqrt{15}$. Then $C_{a_0}\otimes C_{a_0}=Q_1+\Ga(Q_2)$, where
+\begin{align*}
+  Q_2&=\tfrac{21r-9}{484}\bigl(\Pp\otimes\Pm+\Pm\otimes\Pp\bigr)+\tfrac{255+10r}{484}\,\Pm\otimes\Pm,\\
+  Q_1&=\tfrac{171-36r}{484}\bigl(\Pz\otimes\Pp+\Pp\otimes\Pz\bigr)+\tfrac{39+30r}{968}\bigl(\Pp\otimes\Pm+\Pm\otimes\Pp\bigr)
+       +\tfrac{80+15r}{242}\,\Pm\otimes\Pm .
+\end{align*}
+All coefficients are positive, so $\mathcal P_{a_0}\otimes\mathcal P_{a_0}$ is decomposable.
+\end{proposition}
+
+\begin{proof}
+Positivity of the coefficients only needs $3.8<r<3.9$. By Lemma~\ref{lem:G} the identity is equivalent to
+$\lambda\lambda^{T}=q+GcG^{T}$, where $q$ and $c$ are the weight arrays of $Q_1$ and $Q_2$. This is a direct
+computation in $\Q(\sqrt{15})$, using $44a_0^2=28a_0+1$. For instance, the $(0,0)$ entries of both sides equal
+$(a_0-1)^2=\frac{285}{484}-\frac{15r}{121}$, which comes entirely from $GcG^{T}$, and the $(-,-)$ entries equal
+$(a_0+\frac14)^2=\frac{865}{1936}+\frac{25r}{242}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part (1) is Theorem~\ref{thm:pos}. For part (2), Proposition~\ref{prop:witness} rules out decomposability below
+$a_0$. For $t\ge0$,
+\[
+  \mathcal P_{a_0+t}^{\otimes2}=\mathcal P_{a_0}^{\otimes2}+t\bigl(\D\otimes\mathcal P_{a_0}+\mathcal P_{a_0}\otimes\D\bigr)+t^2\,\D\otimes\D .
+\]
+The first term is decomposable by Proposition~\ref{prop:decomp}. The middle terms are decomposable by~\eqref{eq:dec1},
+since $\D\otimes\Psi$ is completely positive when $\Psi$ is and $\D\otimes(\Psi\circ\T)=(\D\otimes\Psi)\circ\T$. The
+last term is completely positive. Finally, $(1+\sqrt2)/4<\frac58<a_0$.
+\end{proof}
+
+\begin{remark}
+This is how the witness and the decomposition were found. Both $\Pa\otimes\Pa$ and $\Ga$ commute with conjugation by
+$O_1\otimes O_2$, $O_i\in\mathrm{O}(3)$, so $Q_1$ and $Q_2$ in a decomposition may be averaged over this group. The
+operators on $\C^3\otimes\C^3$ that commute with every $O\otimes O$ are spanned by $\one$, $F$ and $Q$, so we may take
+$Q_1=\rho_q$ and $Q_2=\rho_c$. Decomposability then becomes a linear program: find $c\ge0$ with
+$\lambda\lambda^{T}-GcG^{T}\ge0$ entrywise. Propositions~\ref{prop:witness} and~\ref{prop:decomp} are optimal dual
+and primal solutions at $a=a_0$, and complementary slackness is visible: $q$ and $c$ both vanish wherever $W$ is
+nonzero.
+\end{remark}
+
+Every identity above has also been checked by computer in exact arithmetic, on the explicit $81\times81$ Choi
+matrix. The script is available with \cite{MS26}.
+
+\section{More copies}\label{sec:powers}
+
+The thresholds $\frac12$ and $(1+\sqrt2)/4$ for one and two copies are the first two terms of a sequence
+$a_n=(1+2^{1-1/n})/4$, and below $a_n$ the $n$-th tensor power is never positive.
+
+\begin{proposition}\label{prop:ghz}
+For $n\ge1$ and $0\le a<a_n$, the map $\Pa^{\otimes n}$ is not positive.
+\end{proposition}
+
+\begin{proof}
+Let $p=(e_1+ie_2)/\sqrt2$ and let $x=(p^{\otimes n}+\bar p^{\otimes n})/\sqrt2$, a real unit vector. Put $y=x$ if $n$
+is odd and $y=(Y\otimes\one)x$ if $n$ is even, where $Y=E_{12}-E_{21}$. Both vectors lie in
+$\mathrm{span}\{e_1,e_2\}^{\otimes n}$, where $\Pa$ acts as $X\mapsto a\tr(X)\one_2-\frac14(X+X^{T})$. In the basis
+$\one$, $Z=E_{11}-E_{22}$, $X_1=E_{12}+E_{21}$, $Y$ of real $2\times2$ matrices this map is diagonal with eigenvalues
+$2a-\frac12$, $-\frac12$, $-\frac12$, $0$. Among tensor products of $\one$, $Z$, $X_1$, the only ones with nonzero
+expectation in $x$ are $\one^{\otimes n}$ and the $2^{n-1}$ products of $Z$'s and $X_1$'s with an even number of
+$X_1$'s, which have expectation $\pm1$. Conjugating by $Y$ on one copy flips the sign of the latter. Expanding
+$xx^{T}$ in this basis gives
+\[
+  \ip{y}{\Pa^{\otimes n}(xx^{T})\,y}=2^{-n}\Bigl[\bigl(2a-\tfrac12\bigr)^n-\tfrac12\Bigr],
+\]
+which is negative for $0\le a<a_n$.
+\end{proof}
+
+This is the GHZ obstruction of Filippov and Magadov for qubit Pauli maps \cite{FM17}, moved from a plane to $\C^3$.
+Since $a_n\to\frac34$, the map $\Pa$ is not tensor-stable positive for $a<\frac34$. It is for $a\ge1$, and adding a
+multiple of $\D$ preserves tensor-stable positivity, so the set of such $a$ is an interval $[a_*,\infty)$ with
+$\frac34\le a_*\le1$.
+
+We do not know whether $a_*<1$. If it is, $\Pa$ with $a_*\le a<1$ is tensor-stable positive but neither completely
+positive nor completely copositive, and NPT bound entanglement exists by \cite[Thm.~4]{MRW16}. In fact, averaging
+$C_a$ over $U\otimes U$ shows that the Werner state proportional to $(a-\frac1{16})\one-\frac5{16}F$ would then be NPT
+and undistillable \cite{MS26}. A recent preprint announces a proof that NPT bound entanglement exists
+\cite{Faisal26}. Even so, the question about tensor-stable positive maps would remain, since the implication in
+\cite{MRW16} runs only one way.
+
+At $a=\frac34$, decomposability cannot prove tensor-stable positivity: a map
+all of whose tensor powers are decomposable is completely positive or completely copositive \cite{MH18}, and
+$\mathcal P_{3/4}$ is neither. And in \cite{MS26} we prove, with exact computer-checked certificates, that
+$\mathcal P_{3/4}^{\otimes n}$ is positive for $n\le6$. We expect $a_n$ to be the exact threshold for every $n$, which
+would give $a_*=\frac34$.
+
+\subsection*{Acknowledgments}
+We thank Benoît Collins for helpful discussions, in particular about orthogonal versus unitary covariance.
+
+\begin{thebibliography}{99}
+
+\bibitem{Choi75}
+M.-D.~Choi, \emph{Completely positive linear maps on complex matrices}, Linear Algebra Appl.\ \textbf{10} (1975),
+285--290.
+
+\bibitem{Faisal26}
+I.~Faisal, \emph{Bound entanglement with negative partial transpose exists in every local dimension at least three},
+preprint, arXiv:2611.34921 (2026).
+
+\bibitem{FM17}
+S.~N.~Filippov and K.~Yu.~Magadov, \emph{Positive tensor products of qubit maps and $n$-tensor-stable positive qubit
+maps}, J.\ Phys.\ A \textbf{50} (2017), 055301.
+
+\bibitem{HHH96}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki, \emph{Separability of mixed states: necessary and sufficient
+conditions}, Phys.\ Lett.\ A \textbf{223} (1996), 1--8.
+
+\bibitem{MS26}
+A.~Mishra and A.~Senthilkumar, \emph{Werner states at the NPT endpoint: multi-copy undistillability results},
+\url{https://github.com/anshM123/werner-npt-research} (2026).
+
+\bibitem{MH18}
+A.~Müller-Hermes, \emph{Decomposability of linear maps under tensor products}, J.\ Math.\ Phys.\ \textbf{59} (2018),
+102203.
+
+\bibitem{MH21}
+A.~Müller-Hermes, \emph{Decomposable Pauli diagonal maps and tensor squares of qubit maps}, J.\ Math.\ Phys.\
+\textbf{62} (2021), 092204.
+
+\bibitem{MRW16}
+A.~Müller-Hermes, D.~Reeb, and M.~M.~Wolf, \emph{Positivity of linear maps under tensor powers}, J.\ Math.\ Phys.\
+\textbf{57} (2016), 015202.
+
+\bibitem{Stormer63}
+E.~Størmer, \emph{Positive linear maps of operator algebras}, Acta Math.\ \textbf{110} (1963), 233--278.
+
+\bibitem{Woronowicz76}
+S.~L.~Woronowicz, \emph{Positive maps of low dimensional matrix algebras}, Rep.\ Math.\ Phys.\ \textbf{10} (1976),
+165--183.
+
+\end{thebibliography}
+\end{document}
