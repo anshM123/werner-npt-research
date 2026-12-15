@@ -137,7 +137,7 @@ def solve(n, a, iters, which, rho_pen, backend, log, every=100, alpha=1.6, objw=
         wZ = wZ + hZ - vZ
         wQ = {X: wQ[X] + hQ[X] - vQ[X] for X in which}
         wt = wt + ht - vt
-        if save and it % 1000 == 0:
+        if save and it % int(os.environ.get('FACE_SAVE_EVERY', '1000')) == 0:
             save(((vZ, vQ, vt), (wZ, wQ, wt)))
         if it % every == 0 or it == iters:
             lam_val = vt / nV
