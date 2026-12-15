@@ -119,7 +119,9 @@ ones like the three-copy theorem.
 certificate. Started cold, the margin λ became positive (peak +4.3·10⁻⁵ at iteration 900). But the minimum eigenvalue of
 Z never crossed zero (best −6.3·10⁻⁵ at 1000), and both then drifted down. A warm start from the a₄ + 0.002 solution
 drifted down from the start, and a cold start with objective weight 0.5 levelled off near λ ≈ −1.0·10⁻³ by iteration 800 (`logs/margin_gpu_n4_plus001*.log`). This is a limit of float32 first-order solving at
-this size, not evidence against positivity. A float64 solve would need about 17 GB of GPU memory (12 GB available).
+this size, not evidence against positivity. A float64 solve (`FACE_DTYPE=float64`) needs about 17 GB of GPU memory (12 GB available here). On a 24 GB card, run
+`FACE_DTYPE=float64 FACE_NOKERNEL=1 python face_gpu_lean.py 4 0.6714482076268573 2500 3 1.5 n4p001` and pass
+`face_gpu_n4p001_best.npz` with its `lam` to `verify_margin.py` once both reported minima are positive.
 
 *Five copies* are out of reach of the dense method here: a single S₅-symmetric operator in block coordinates has
 91⁵ ≈ 6.2·10⁹ entries (25 GB in float32).

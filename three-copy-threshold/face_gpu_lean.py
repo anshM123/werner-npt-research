@@ -1,4 +1,4 @@
-"""Memory-lean GPU (CuPy, float32) version of face22.py for n = 4 (91^4 coordinates).
+"""Memory-lean GPU (CuPy, float32 by default; FACE_DTYPE=float64 for double) version of face22.py for n = 4 (91^4 coordinates).
 
 Same problem and same ADMM as face22.py (maximise the uniform margin lam on the face of the GHZ kernel), written
 with a fixed set of preallocated buffers and in-place updates, boolean masks, int32 block indices and chunked
@@ -38,7 +38,7 @@ def main():
     del tw
     log('problem built on CPU')
     sh = P.shape
-    f32 = cp.float32
+    f32 = cp.float64 if os.environ.get('FACE_DTYPE') == 'float64' else cp.float32   # float64 needs ~17 GB at n = 4
     G = {X: cp.asarray(P.G[X], dtype=f32) for X in which}
     mask = {k: cp.asarray(P.mask[k] > 0.5) for k in ['Z'] + list(which)}
     Wt = cp.asarray(P.W, dtype=f32)
