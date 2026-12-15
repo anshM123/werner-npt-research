@@ -118,7 +118,7 @@ ones like the three-copy theorem.
 *Tightening to a₄ + 0.001 (inconclusive).* The same solver at a = 0.6714482 (a₄ + 0.001) did not produce a
 certificate. Started cold, the margin λ became positive (peak +4.3·10⁻⁵ at iteration 900). But the minimum eigenvalue of
 Z never crossed zero (best −6.3·10⁻⁵ at 1000), and both then drifted down. A warm start from the a₄ + 0.002 solution
-drifted down from the start (`logs/margin_gpu_n4_plus001*.log`). This is a limit of float32 first-order solving at
+drifted down from the start, and a cold start with objective weight 0.5 levelled off near λ ≈ −1.0·10⁻³ by iteration 800 (`logs/margin_gpu_n4_plus001*.log`). This is a limit of float32 first-order solving at
 this size, not evidence against positivity. A float64 solve would need about 17 GB of GPU memory (12 GB available).
 
 *Five copies* are out of reach of the dense method here: a single S₅-symmetric operator in block coordinates has
