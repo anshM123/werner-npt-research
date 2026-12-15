@@ -1,0 +1,5 @@
+problem built [42s]
+it 810  lam +6.0836e-05 [49s]
+Z: least face eigenvalue +1.8417e-05  kernel residual 4.034e-05 [50s]
+Q_A: least face eigenvalue +6.0735e-05  kernel residual 8.864e-09 [53s]
+Q_B: least face eigenvalue +6.0760e-05  kernel residual 9.568e-09 [57s]

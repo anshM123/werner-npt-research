@@ -128,6 +128,13 @@ this size, not evidence against positivity. A float64 solve (`FACE_DTYPE=float64
 
 ## Four copies at a₄ itself (numerical, inconclusive)
 
+*Rerun with best-iterate saving (15 December 2026).* At a₄ the face solver (objective weight 1.5) reached an iterate
+(iteration 810) whose face eigenvalues are all positive: Z +1.8·10⁻⁵, Q_A and Q_B +6.1·10⁻⁵. `zk_check.py` recomputed
+these in float64. Its kernel residual is max|ZK| = 4.0·10⁻⁵, larger than the margin and far above what exactification
+needs (8·10⁻¹⁰ in the three-copy proof). So this is not evidence that an exact certificate exists at a₄: driving the
+residual down needs a float64 solve (`FACE_DTYPE=float64`, about 17 GB) and then an exact solve of about 3466 kernel
+equations (`logs/face_gpu_n4_rerun.log`, `logs/zk_check_n4.log`).
+
 The same certificate at a₄ = (1 + 2^{3/4})/4 has 91⁴ ≈ 6.9·10⁷ coordinates; the GHZ kernel is again exactly rational
 (393 dimensions in 353 spin blocks, `kernel_exact_n4.pkl`). The lean float32 GPU solver (`face_gpu_lean.py`,
 ~4 s per iteration, `logs/face_gpu_n4.log`) gives a margin λ that rises from −8.2·10⁻³ to about +7·10⁻⁵
