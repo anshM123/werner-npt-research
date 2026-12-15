@@ -328,6 +328,12 @@ a first-order method and checked by two independently written exact verifiers; t
 in \cite{MS26}.
 \end{proof}
 
+For four copies we have a bound. Just above $a_4=(1+2^{3/4})/4\approx0.670448$ no kernel is forced, and a
+certificate of the same kind with a strictly positive margin exists at the dyadic number
+$a=6056874994588545/2^{53}\approx0.6724482$. After rounding, positivity of every block was proved with rigorous
+floating-point error bounds \cite{MS26}. With Theorem~\ref{thm:three} and the expansion used above, $\Pa^{\otimes4}$
+is positive for every $a\ge0.6724483$. So the four-copy threshold lies in $[a_4,\,0.6724483]$ (computer-assisted).
+
 The one-sided symmetric extension used for the bounds at $a=\frac34$ in \cite{MS26} is not exact at $a_3$ (its
 optimum there is about $-4.9\cdot10^{-4}$); extending both the input and the output vector is what makes it exact.
 
@@ -342,7 +348,7 @@ At $a=\frac34$, decomposability cannot prove tensor-stable positivity: a map
 all of whose tensor powers are decomposable is completely positive or completely copositive \cite{MH18}, and
 $\mathcal P_{3/4}$ is neither. And in \cite{MS26} we prove, with exact computer-checked certificates, that
 $\mathcal P_{3/4}^{\otimes n}$ is positive for $n\le6$. Theorem~\ref{thm:three} shows that $a_n$ is the exact
-threshold for $n=3$. We expect this for every $n$, which would give $a_*=\frac34$. The certificate of
+threshold for $n=3$, and the bound after it puts the four-copy threshold within $0.002$ of $a_4$. We expect $a_n$ to be exact for every $n$, which would give $a_*=\frac34$. The certificate of
 Theorem~\ref{thm:three} is a tool for one $n$ at a time. We do not expect certificates of a fixed size to work for
 every $n$; for the closely related one-sided extension this is proved in \cite[Remark~7.15$'$]{MS26}.
 

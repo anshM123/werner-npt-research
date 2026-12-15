@@ -1,0 +1,7 @@
+loaded certificate, lam = 1.045e-04 [23s]
+rational-coordinate certificate built and rounded [26s]
+full tensors assembled [27s]
+Z computed with rigorous error bound; max relative error bound 4.42e-05 [39s]
+all 140 sorted Q blocks positive definite [45s]
+all 70 sorted Z blocks positive definite [46s]
+VERIFIED: P_a^(x)4 is positive at a = 0.6724482076268573 (exact dyadic value 6056874994588545/9007199254740992) [46s]

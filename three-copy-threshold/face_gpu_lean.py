@@ -32,6 +32,8 @@ def main():
     tag = sys.argv[6] if len(sys.argv) > 6 else None
     which = ('A', 'B')
     tw = np.load(f'twirl_ghz_n{n}.npy')
+    if os.environ.get('FACE_NOKERNEL'):
+        tw = np.zeros_like(tw)            # no forced kernel: plain uniform-margin certificate at this a
     P = F2.FaceProb(n, a, which, np, tw)
     del tw
     log('problem built on CPU')
@@ -141,6 +143,7 @@ def main():
     lam = cp.empty(sh, f32)
     tmp = cp.empty(sh, f32)
     alpha = 1.6
+    best_score = -np.inf
     log('buffers allocated; used', cp.get_default_memory_pool().used_bytes() / 2 ** 30, 'GB')
     for it in range(1, iters + 1):
         cp.subtract(vZ, wZ, out=zZ)
@@ -191,6 +194,12 @@ def main():
             zmin = face_min('Z', tmp)
             qmin = min(face_min(X, vQ[X] + lv * Pp[X]) for X in which)
             log(f'it {it:6d}  lam {lv:+.6e}  min eig Z on face {zmin:+.6e}  min eig Q {qmin:+.6e}')
+            score = min(zmin, qmin)
+            if tag and score > best_score:
+                best_score = score
+                np.savez(f'face_gpu_{tag}_best.npz', vQ_A=vQ['A'].get(), vQ_B=vQ['B'].get(), lam=lv, it=it,
+                         zmin=zmin, qmin=qmin)
+                log(f'  saved best iterate (min eig {score:+.3e})')
         if tag and it % 100 == 0:
             np.savez(f'face_gpu_{tag}.npz', vZ=vZ.get(), wZ=wZ.get(), vt=vt, wt=wt,
                      **{f'vQ_{X}': vQ[X].get() for X in which}, **{f'wQ_{X}': wQ[X].get() for X in which})

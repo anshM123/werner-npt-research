@@ -429,7 +429,7 @@ reproduces these numbers: alternating minimisation over the two Schmidt pairs, r
 | 7.2 | n = 2: positive iff a ≥ (1 + √2)/4; not decomposable below (7 + 2√15)/22 | **proved** |
 | 7.3 | decomposability of 𝒫_a^{⊗n} is a linear program; its thresholds tend to 1 | reduction **proved**; thresholds numerical (LP) |
 | 7.4 | the threshold is a_n for n ≤ 6 (searches) and n = 9, 15, 21 (matrix product states); general matrix product states for n ≤ 12 find nothing below the product value at a_n + 0.002 and at 3/4 | numerical |
-| QT | for a ≥ 0, 𝒫_a^{⊗n} is positive iff a ≥ a_n, every n (would give NPT bound entanglement) | **open** from n = 4 (n = 3 proved, computer-assisted, `three-copy-threshold/`; at a = 3/4 proved for n ≤ 6, see 7.13 and 7.32; on real planes proved for every n, see 7.18) |
+| QT | for a ≥ 0, 𝒫_a^{⊗n} is positive iff a ≥ a_n, every n (would give NPT bound entanglement) | **open** from n = 4 (n = 3 proved, computer-assisted, `three-copy-threshold/`; at n = 4 the threshold lies in [a₄, 0.6724483], computer-assisted; at a = 3/4 proved for n ≤ 6, see 7.13 and 7.32; on real planes proved for every n, see 7.18) |
 | 7.7–7.10 | at a ≥ 3/4 copies where the input or the output vector is thin are free; only inputs thick at every copy, n ≥ 3, remain | **proved** |
 | 7.11 | 𝒫_a^{⊗n} is 2-positive for a ≥ 0.8602 (n = 2) and a ≥ 0.91, 0.93, 0.95 (n = 3, 4, 5) | **proved** (n = 2 by hand; n = 3–5 exact certificates) |
 | 7.12 | the two-copy Werner endpoint and the two-copy case of the map at 3/4 are the ends of one family | reduction **proved**; the range [1, 2] numerical |

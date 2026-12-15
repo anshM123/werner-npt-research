@@ -53,6 +53,7 @@ correction, which needs one exact linear solve over ℚ. Positivity of every blo
 | `face22.py` | facially reduced certificate with a uniform margin λ |
 | `exact4.py`, `test_exact4.py` | exact rational per-copy algebra, and exact tests against explicit 81 × 81 operators |
 | `exactify.py`, `modsolve.py` | rounding inside the face, exact remainder Z, exact kernel correction (multimodular solve), rigorous positivity (verifier 1) |
+| `face_gpu_lean.py`, `verify_margin.py` | lean float32 GPU solver for n = 4; rigorous floating-point verification of a strictly feasible certificate (the four-copy bound) |
 | `export_cert.py`, `verify_cert.py` | exports the exact certificate; a separately written verifier rebuilds the partial transposes from explicit operators and re-checks everything (verifier 2) |
 | `crosscheck.py` | floating-point check that f |x|²|y|² equals the certificate's sum of squares at random points and at the GHZ zero, with f computed from the definition of 𝒫_a |
 
@@ -86,7 +87,35 @@ Earlier attempts in `logs/` (try1–try5) failed or were stopped for numerical, 
 (an early checkpoint, an int64 overflow, a badly conditioned complement basis, a slow exact solver); each failure
 was caught by the exact checks.
 
-## Four copies (numerical, inconclusive)
+## Four copies: a bound (computer-assisted)
+
+**Claim.** 𝒫_a^{⊗4} is positive for every a ≥ 6056874994588545/2⁵³ ≈ 0.6724482. With the GHZ witnesses, the
+four-copy threshold lies in [a₄, 0.6724483] = [0.6704482…, 0.6724483].
+
+*Method.* Just above a₄ no kernel is forced, so the certificate of the three-copy proof can be found with a strictly
+positive margin and needs no facial reduction. The lean float32 GPU solver (`face_gpu_lean.py` with
+`FACE_NOKERNEL=1`, `logs/margin_gpu_n4_plus002*.log`) found one at a = 0.6724482076268573 (an exact dyadic number), with
+margin about 3·10⁻⁵ on Z and 10⁻⁴ on Q. `verify_margin.py` then:
+- averages the certificate over copy permutations and the transpose (restoring symmetries lost to float32 drift;
+  this keeps both margins);
+- converts it to rational block coordinates and rounds it to the grid 2⁻⁴⁰, so every entry is an exact float64
+  number;
+- computes Z = Ĉ − Σ_X M_Z Γ̂_X(Q̂_X) in float64 with an entrywise rigorous error bound (a priori bounds for
+  floating-point sums, with safety factors);
+- proves every sorted block of Q̂_A, Q̂_B (140 blocks) and of Z (70 blocks) positive definite: congruence with
+  rounded eigenvectors and strict diagonal dominance, including the a priori error of the floating-point product.
+
+For a' ≥ a, 𝒫_{a'}^{⊗4} is a sum of 𝒫_a^{⊗k} ⊗ D^{⊗(4−k)}, and 𝒫_a^{⊗k} is positive for k ≤ 3 (a > a₃), so positivity
+extends upwards. The rounded certificate is `margin_cert_n4.pkl.xz`;
+`python verify_margin.py 4 0.6724482076268573 margin_cert_n4.pkl.xz 0` re-checks it (about 20 s).
+
+*Controls.* At n = 3 the same verifier proves positivity at a₃ + 0.002 (consistent with the exact theorem) and
+**fails**, as it must, when the same certificate is tested at a₃ − 0.002, where 𝒫_a^{⊗3} is not positive.
+
+*Status.* This bound has one verifier (rigorous floating-point error analysis), not two separately written exact
+ones like the three-copy theorem.
+
+## Four copies at a₄ itself (numerical, inconclusive)
 
 The same certificate at a₄ = (1 + 2^{3/4})/4 has 91⁴ ≈ 6.9·10⁷ coordinates; the GHZ kernel is again exactly rational
 (393 dimensions in 353 spin blocks, `kernel_exact_n4.pkl`). The lean float32 GPU solver (`face_gpu_lean.py`,
