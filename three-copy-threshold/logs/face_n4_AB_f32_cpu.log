@@ -1,0 +1,5 @@
+it     10  lam -8.405981e-03  min eig Z on face -2.779879e-02  min eig Q -8.405982e-03  |Z K| 4.46e-02  res 6.46e+00  [434s]
+it     20  lam -8.397415e-03  min eig Z on face -8.394718e-03  min eig Q -8.397415e-03  |Z K| 2.52e-02  res 1.40e+00  [863s]
+it     30  lam -8.273138e-03  min eig Z on face -8.295744e-03  min eig Q -8.273139e-03  |Z K| 8.81e-03  res 5.14e-01  [1299s]
+it     40  lam -8.152212e-03  min eig Z on face -8.180600e-03  min eig Q -8.152213e-03  |Z K| 2.05e-03  res 1.73e-01  [1736s]
+it     50  lam -8.030373e-03  min eig Z on face -8.035897e-03  min eig Q -8.030374e-03  |Z K| 1.29e-03  res 7.96e-02  [2172s]

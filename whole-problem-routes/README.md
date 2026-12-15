@@ -429,7 +429,7 @@ reproduces these numbers: alternating minimisation over the two Schmidt pairs, r
 | 7.2 | n = 2: positive iff a ≥ (1 + √2)/4; not decomposable below (7 + 2√15)/22 | **proved** |
 | 7.3 | decomposability of 𝒫_a^{⊗n} is a linear program; its thresholds tend to 1 | reduction **proved**; thresholds numerical (LP) |
 | 7.4 | the threshold is a_n for n ≤ 6 (searches) and n = 9, 15, 21 (matrix product states); general matrix product states for n ≤ 12 find nothing below the product value at a_n + 0.002 and at 3/4 | numerical |
-| QT | for a ≥ 0, 𝒫_a^{⊗n} is positive iff a ≥ a_n, every n (would give NPT bound entanglement) | **open** from n = 3 (at a = 3/4 proved for n ≤ 5, see 7.13; on real planes proved for every n, see 7.18) |
+| QT | for a ≥ 0, 𝒫_a^{⊗n} is positive iff a ≥ a_n, every n (would give NPT bound entanglement) | **open** from n = 4 (n = 3 proved, computer-assisted, `three-copy-threshold/`; at a = 3/4 proved for n ≤ 6, see 7.13 and 7.32; on real planes proved for every n, see 7.18) |
 | 7.7–7.10 | at a ≥ 3/4 copies where the input or the output vector is thin are free; only inputs thick at every copy, n ≥ 3, remain | **proved** |
 | 7.11 | 𝒫_a^{⊗n} is 2-positive for a ≥ 0.8602 (n = 2) and a ≥ 0.91, 0.93, 0.95 (n = 3, 4, 5) | **proved** (n = 2 by hand; n = 3–5 exact certificates) |
 | 7.12 | the two-copy Werner endpoint and the two-copy case of the map at 3/4 are the ends of one family | reduction **proved**; the range [1, 2] numerical |
@@ -586,7 +586,7 @@ restriction matters: when a ≤ −1/4, −𝒫_a is completely positive, so �
 Since a_n < 3/4 for every n, Conjecture QT makes 𝒫_{3/4} tensor-stable positive. By Proposition M(3), the Werner state
 proportional to 11I − 5F would then be NPT and undistillable from every number of copies. In words, the conjecture says
 that the only obstruction is the one on planes, where 𝒫_{3/4} is completely positive. Its case n = 2 is Theorem 7.2.
-The threshold is open for every n ≥ 3 (at n = 3 it lies in [a₃, 0.648], Theorem 7.13). At a = 3/4, where by
+At n = 3 the threshold is exactly a₃ (computer-assisted, `three-copy-threshold/`, added 15 December 2026); it is open for every n ≥ 4. At a = 3/4, where by
 Proposition 7.3 the positivity it asserts is not decomposable from n = 3 on, Theorem 7.13 proves it for n ≤ 5 and
 Theorem 7.32 for n = 6, and Corollaries 7.9 and 7.14 reduce the rest to seven or more copies at which both the input and
 the output vector have full support.
@@ -721,7 +721,7 @@ positivity of X_{w₂} on Schmidt-rank-two vectors.
 
 and the least eigenvalue equals 4^{−n} at ρ = (e₁e₁ᵀ)^{⊗n}. So 𝒫_{3/4}^{⊗n} is positive and μ_n(3/4) = 4^{−n} for every
 n ≤ 5. Moreover, 𝒫_a^{⊗3} is positive for every a ≥ 81/125 = 0.648, so with Theorem 7.1 the three-copy threshold
-lies in [a₃, 0.648] = [0.6468503…, 0.648].
+lies in [a₃, 0.648] = [0.6468503…, 0.648]. (Added 15 December 2026: it is exactly a₃; see `three-copy-threshold/`.)
 
 *Proof.* Let B′ be a second copy of the outputs B = B₁…B_n, S the swap of B and B′, P = (I + S)/2, and Γ_A, Γ_B the
 partial transposes on all inputs and on all outputs. For each case, `code/dps/certs/` contains rational operators

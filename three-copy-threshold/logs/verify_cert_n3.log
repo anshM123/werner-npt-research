@@ -1,0 +1,7 @@
+0. bases verified (exact m = 0, spin j, swap eigenvectors, full multiplicities; commutant dimension 91) [0s]
+1. GammaHat_A, GammaHat_B derived from explicit partial transposes; consistent on all 105 diagrams [14s]
+2a. Q0 blocks and all correction directions: stabiliser-symmetric, annihilate their kernels exactly [20s]
+2b. all 70 sorted Q blocks positive semidefinite [22s]
+3a. all 452 kernel equations Z K = 0 hold exactly [1147s]
+3b. all 35 sorted Z blocks positive semidefinite (kernel exact, complement strictly positive) [1150s]
+VERIFIED: P_a^(x)3 is positive at a = (1 + 2^(2/3))/4 [1150s]

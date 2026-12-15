@@ -1,0 +1,2 @@
+it    100  lam -4.404272e-04  min eig Z on face -5.655036e-04  min eig Q -4.404272e-04  |Z K| 2.62e-03  res 3.75e-02  [102s]
+it    200  lam +1.892200e-04  min eig Z on face -9.089446e-04  min eig Q +1.892200e-04  |Z K| 1.35e-03  res 1.85e-02  [204s]

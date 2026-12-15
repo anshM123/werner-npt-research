@@ -40,6 +40,8 @@ decomposable. The map lies in the family $\mathcal P_a(X)=a\tr(X)\one-\frac14(X+
 determine both thresholds exactly: $\mathcal P_a\otimes\mathcal P_a$ is positive if and only if $a\ge(1+\sqrt2)/4$,
 and decomposable if and only if $a\ge(7+2\sqrt{15})/22$. The proofs are by hand. The second threshold is certified
 from both sides, by a PPT state with integer weights and by an explicit decomposition over $\Q(\sqrt{15})$.
+With computer assistance we also show that $\mathcal P_a^{\otimes 3}$ is positive exactly when
+$a\ge(1+2^{2/3})/4$.
 \end{abstract}
 
 \maketitle
@@ -94,7 +96,8 @@ $P^{\otimes n}$ is positive for every $n$ \cite{MRW16}. Completely positive and 
 property, and Müller-Hermes, Reeb and Wolf asked whether any other map does. A positive answer would give bound
 entangled states with non-positive partial transpose \cite[Thm.~4]{MRW16}. The map $\mathcal P_1$ is completely
 positive, and $\Pa$ is not tensor-stable positive for $a<\frac34$ (Section~\ref{sec:powers}). Whether it is for some
-$a<1$, for instance $a=\frac34$, is open. Theorem~\ref{thm:main} settles the case of two copies.
+$a<1$, for instance $a=\frac34$, is open. Theorem~\ref{thm:main} settles the case of two copies, and with
+computer assistance we settle three (Theorem~\ref{thm:three}).
 
 \section{The map and its Choi matrix}
 
@@ -298,6 +301,36 @@ Since $a_n\to\frac34$, the map $\Pa$ is not tensor-stable positive for $a<\frac3
 multiple of $\D$ preserves tensor-stable positivity, so the set of such $a$ is an interval $[a_*,\infty)$ with
 $\frac34\le a_*\le1$.
 
+For three copies the lower bound of Proposition~\ref{prop:ghz} is sharp.
+
+\begin{theorem}[computer-assisted]\label{thm:three}
+For $a\ge0$, the map $\Pa^{\otimes3}$ is positive if and only if $a\ge a_3=(1+2^{2/3})/4\approx0.64685$.
+\end{theorem}
+
+\begin{proof}[Outline]
+Necessity is Proposition~\ref{prop:ghz}. Writing $\mathcal P_{a+t}=\Pa+t\D$ and expanding, positivity of
+$\Pa^{\otimes3}$ at $a=a_3$ gives it for all larger $a$, because $\Pa^{\otimes k}$ is positive for $k\le2$
+(Theorem~\ref{thm:pos}). By Lemma~\ref{lem:real} it is enough to show $f(x,y)=\ip{x\otimes y}{C_a^{\otimes3}\,x\otimes y}\ge0$
+for real $x,y\in(\R^3)^{\otimes3}$. Put $\psi=x\otimes x\otimes y\otimes y$, so that $f\,|x|^2|y|^2=\ip{\psi}{\widetilde C\psi}$
+with $\widetilde C=C_a^{\otimes 3}\otimes\one$ acting on the first input and output copies. Let $P$ project onto the
+vectors that are symmetric under exchanging the two input copies and under exchanging the two output copies, and
+let $\Gamma_A,\Gamma_B$ transpose all input, respectively all output, factors. We exhibit
+$\mathrm O(3)^3$-invariant operators $Q_A,Q_B\ge0$ with
+\[
+  Z=P\widetilde CP-P\,\Gamma_A(Q_A)P-P\,\Gamma_B(Q_B)P\ \ge\ 0 .
+\]
+Since $\Gamma_X(\psi\psi^{T})=\psi\psi^{T}$ for real $\psi$ of this form, $f\,|x|^2|y|^2=\ip{\psi}{Z\psi}+\ip{\psi}{Q_A\psi}
++\ip{\psi}{Q_B\psi}\ge0$. At $a=a_3$ the zero of Proposition~\ref{prop:ghz} forces $Z$, $Q_A$ and $Q_B$ to vanish on
+the span of the $\mathrm O(3)^3$-orbit of $\psi_0=x_0\otimes x_0\otimes x_0\otimes x_0$, an $80$-dimensional space. On its
+complement the numerical certificate has a uniform positive margin, and this allows an exact certificate with
+entries in $\Q(2^{1/3})$, written in rational spin-block coordinates (blocks of size at most $216$). It was found by
+a first-order method and checked by two independently written exact verifiers; the code and the certificate are
+in \cite{MS26}.
+\end{proof}
+
+The one-sided symmetric extension used for the bounds at $a=\frac34$ in \cite{MS26} is not exact at $a_3$ (its
+optimum there is about $-4.9\cdot10^{-4}$); extending both the input and the output vector is what makes it exact.
+
 We do not know whether $a_*<1$. If it is, $\Pa$ with $a_*\le a<1$ is tensor-stable positive but neither completely
 positive nor completely copositive, and NPT bound entanglement exists by \cite[Thm.~4]{MRW16}. In fact, averaging
 $C_a$ over $U\otimes U$ shows that the Werner state proportional to $(a-\frac1{16})\one-\frac5{16}F$ would then be NPT
@@ -308,8 +341,10 @@ and undistillable \cite{MS26}. A recent preprint announces a proof that NPT boun
 At $a=\frac34$, decomposability cannot prove tensor-stable positivity: a map
 all of whose tensor powers are decomposable is completely positive or completely copositive \cite{MH18}, and
 $\mathcal P_{3/4}$ is neither. And in \cite{MS26} we prove, with exact computer-checked certificates, that
-$\mathcal P_{3/4}^{\otimes n}$ is positive for $n\le6$. We expect $a_n$ to be the exact threshold for every $n$, which
-would give $a_*=\frac34$.
+$\mathcal P_{3/4}^{\otimes n}$ is positive for $n\le6$. Theorem~\ref{thm:three} shows that $a_n$ is the exact
+threshold for $n=3$. We expect this for every $n$, which would give $a_*=\frac34$. The certificate of
+Theorem~\ref{thm:three} is a tool for one $n$ at a time. We do not expect certificates of a fixed size to work for
+every $n$; for the closely related one-sided extension this is proved in \cite[Remark~7.15$'$]{MS26}.
 
 \subsection*{Acknowledgments}
 We thank Benoît Collins for suggesting this problem and for helpful discussions, in particular about orthogonal

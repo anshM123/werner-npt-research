@@ -1,0 +1,8 @@
+# large intermediates (regenerable): solver states, twirls, pipeline stages
+*.npy
+*.npz
+exact_stage*.pkl
+cert_n*.pkl
+__pycache__/
+delta_n*.pkl
+stage2_pre_solve_n*.pkl
