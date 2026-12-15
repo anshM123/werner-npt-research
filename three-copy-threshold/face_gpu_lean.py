@@ -128,6 +128,14 @@ def main():
     vQ = {X: cp.zeros(sh, f32) for X in which}
     wQ = {X: cp.zeros(sh, f32) for X in which}
     vt = wt = 0.0
+    warm = os.environ.get('FACE_WARM')
+    if warm:
+        st = np.load(warm)
+        vZ[...] = cp.asarray(st['vZ']); wZ[...] = cp.asarray(st['wZ'])
+        for X in which:
+            vQ[X][...] = cp.asarray(st[f'vQ_{X}']); wQ[X][...] = cp.asarray(st[f'wQ_{X}'])
+        vt, wt = float(st['vt']), float(st['wt'])
+        log('warm start from', warm)
     zZ = cp.empty(sh, f32)
     zQ = {X: cp.empty(sh, f32) for X in which}
     lam = cp.empty(sh, f32)

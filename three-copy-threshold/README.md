@@ -89,7 +89,10 @@ was caught by the exact checks.
 ## Four copies (numerical, inconclusive)
 
 The same certificate at a₄ = (1 + 2^{3/4})/4 has 91⁴ ≈ 6.9·10⁷ coordinates; the GHZ kernel is again exactly rational
-(393 dimensions in 353 spin blocks, `kernel_exact_n4.pkl`). A float32 run of the face solver on the CPU
-(`logs/face_n4_AB_f32_cpu3.log`) has its margin λ rising slowly but still negative (−8.3·10⁻³ at iteration 10,
-−3.6·10⁻³ at iteration 420). Nothing is claimed about n = 4: the run neither shows that the certificate is exact
-there nor that it fails, and an exact certificate at this size would need a faster exact pipeline than the one here.
+(393 dimensions in 353 spin blocks, `kernel_exact_n4.pkl`). The lean float32 GPU solver (`face_gpu_lean.py`,
+~4 s per iteration, `logs/face_gpu_n4.log`) gives a margin λ that rises from −8.2·10⁻³ to about +7·10⁻⁵
+(iterations 900–1000, with every block of Z and Q positive on the face there) and then falls back to −1.4·10⁻⁴ by
+iteration 1300. At n = 3 the same quantity settled at +4.4·10⁻⁴. So at n = 4 the best margin of this
+certificate is within about 10⁻⁴ of zero, and float32 with these step sizes cannot tell its sign. Nothing is
+claimed about n = 4. An exact certificate there would also need a much faster exact pipeline: about 3500 kernel
+equations (against 452 at n = 3) and an exact solve of size roughly 2000–2500.
